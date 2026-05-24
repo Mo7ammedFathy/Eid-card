@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>كروت عيد الأضحى المبارك</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gold:#C8922A;--gold2:#F2C96E;--gold3:#7A5010;
+  --bg0:#060804;--emerald:#1E6B40;--em2:#2D9E5F;--em3:#0A3018;
+  --cream:#FDF8EC;--text2:rgba(253,248,236,0.65);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);font-family:'Cairo',sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden}
+
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:radial-gradient(circle,#F2C96E,transparent);animation:tw var(--d,3s) ease-in-out infinite var(--dl,0s)}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.7;transform:scale(1.5)}}
+
+.lanterns{position:fixed;inset:0;pointer-events:none;z-index:0}
+.lantern{position:absolute;animation:fl var(--fd,8s) ease-in-out infinite var(--fdl,0s);opacity:.3}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(4deg)}}
+
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:28px 18px 60px}
+
+header{text-align:center;padding:6px 0 36px}
+.kaaba{font-size:52px;display:block;margin-bottom:2px;filter:drop-shadow(0 0 22px rgba(200,146,42,.9));animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 14px rgba(200,146,42,.5))}50%{filter:drop-shadow(0 0 34px rgba(200,146,42,1))}}
+h1{font-family:'Amiri',serif;font-size:clamp(1.8rem,5vw,3.2rem);background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2}
+.tagline{color:var(--text2);font-weight:300;font-size:.9rem;margin-top:4px}
+.sep{display:flex;align-items:center;gap:10px;margin:14px auto;max-width:300px}
+.sep-line{flex:1;height:1px;background:linear-gradient(to var(--d,left),transparent,var(--gold))}
+.gem{width:9px;height:9px;background:var(--gold2);transform:rotate(45deg);flex-shrink:0;box-shadow:0 0 7px var(--gold2)}
+
+/* Upload */
+.upload-box{border:2px dashed rgba(200,146,42,.35);border-radius:22px;background:rgba(200,146,42,.04);padding:42px 28px;text-align:center;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.upload-box::before{content:'';position:absolute;inset:-50%;background:conic-gradient(transparent,rgba(200,146,42,.05) 60deg,transparent 120deg);animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.upload-box:hover,.upload-box.drag{border-color:var(--gold);background:rgba(200,146,42,.09);transform:translateY(-3px);box-shadow:0 14px 50px rgba(200,146,42,.2)}
+.upload-icon{font-size:48px;display:block;margin-bottom:12px;position:relative;z-index:1}
+.upload-box h2{font-size:1.25rem;color:var(--gold2);margin-bottom:5px;position:relative;z-index:1}
+.upload-box p{color:var(--text2);font-size:.85rem;font-weight:300;position:relative;z-index:1}
+#fileIn{display:none}
+.btn-gold{display:inline-flex;align-items:center;gap:7px;margin-top:18px;padding:11px 28px;background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2));color:var(--bg0);border:none;border-radius:50px;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:.3s;position:relative;z-index:1;box-shadow:0 4px 22px rgba(200,146,42,.4)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(200,146,42,.6)}
+
+/* Result */
+#resultSec{display:none;animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.panel{background:rgba(255,255,255,.022);border:1px solid rgba(200,146,42,.16);border-radius:18px;padding:22px 24px;margin-bottom:24px;backdrop-filter:blur(6px)}
+.panel-title{font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold2);margin-bottom:16px;display:flex;align-items:center;gap:7px}
+
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.row:last-child{margin-bottom:0}
+.row label{color:var(--text2);font-size:.86rem;min-width:88px;flex-shrink:0}
+
+input[type=text]{flex:1;min-width:170px;padding:9px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(200,146,42,.26);border-radius:11px;color:var(--cream);font-family:'Cairo',sans-serif;font-size:.9rem;outline:none;transition:.3s}
+input[type=text]:focus{border-color:var(--gold);background:rgba(200,146,42,.08)}
+
+/* Frame picker */
+.frames{display:flex;gap:9px;flex-wrap:wrap}
+.frame-opt{width:64px;height:64px;border-radius:11px;cursor:pointer;border:2px solid rgba(200,146,42,.22);overflow:hidden;transition:.22s;position:relative;flex-shrink:0}
+.frame-opt:hover,.frame-opt.sel{border-color:var(--gold2);transform:scale(1.07);box-shadow:0 0 13px rgba(200,146,42,.45)}
+.frame-opt canvas{width:64px;height:64px;display:block}
+.chk{position:absolute;top:3px;right:3px;background:var(--gold);color:var(--bg0);border-radius:50%;width:15px;height:15px;font-size:9px;display:none;align-items:center;justify-content:center;font-weight:900}
+.frame-opt.sel .chk{display:flex}
+
+/* Stickers */
+.stickers{display:flex;gap:7px;flex-wrap:wrap}
+.stk-btn{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.05);border:1.5px solid rgba(200,146,42,.18);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;user-select:none}
+.stk-btn:hover,.stk-btn.on{background:rgba(200,146,42,.17);border-color:var(--gold)}
+
+/* Photo shape picker */
+.shapes{display:flex;gap:8px}
+.shape-btn{width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,.05);border:1.5px solid rgba(200,146,42,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;color:var(--text2);font-size:.7rem;font-family:'Cairo',sans-serif;flex-direction:column;gap:2px}
+.shape-btn:hover,.shape-btn.on{background:rgba(200,146,42,.18);border-color:var(--gold);color:var(--gold2)}
+.shape-icon{font-size:18px}
+
+/* Filter picker */
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.05);border:1.5px solid rgba(200,146,42,.2);color:var(--text2);font-family:'Cairo',sans-serif;font-size:.8rem;cursor:pointer;transition:.2s}
+.filter-btn:hover,.filter-btn.on{background:rgba(200,146,42,.17);border-color:var(--gold);color:var(--gold2)}
+
+/* Toggles */
+.tog-row{display:flex;align-items:center;gap:10px}
+.tog{width:40px;height:22px;background:rgba(255,255,255,.08);border-radius:11px;cursor:pointer;position:relative;transition:.3s;border:1px solid rgba(200,146,42,.25);flex-shrink:0}
+.tog.on{background:var(--emerald);border-color:var(--em2)}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--cream);transition:.3s}
+.tog.on::after{left:calc(100% - 17px)}
+.tog-lbl{font-size:.83rem;color:var(--text2)}
+
+/* Generate */
+.btn-gen{width:100%;padding:14px;background:linear-gradient(135deg,var(--em3),var(--emerald),var(--em2));color:white;border:none;border-radius:13px;font-family:'Cairo',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:.3s;box-shadow:0 5px 24px rgba(30,107,64,.45);display:flex;align-items:center;justify-content:center;gap:9px}
+.btn-gen:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(30,107,64,.65)}
+
+/* Canvas */
+.canvas-wrap{display:flex;justify-content:center;position:relative}
+#cardCanvas{border-radius:18px;max-width:100%;box-shadow:0 20px 90px rgba(0,0,0,.85),0 0 44px rgba(200,146,42,.28)}
+.q-badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);border:1px solid rgba(200,146,42,.45);border-radius:7px;padding:3px 9px;font-size:.72rem;color:var(--gold2);backdrop-filter:blur(4px)}
+
+/* Actions */
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.btn-dl{padding:12px 30px;background:linear-gradient(135deg,var(--emerald),var(--em2));color:white;border:none;border-radius:50px;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:.3s;box-shadow:0 4px 20px rgba(30,107,64,.45);display:flex;align-items:center;gap:7px}
+.btn-dl:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(30,107,64,.65)}
+.btn-share{padding:12px 24px;background:rgba(200,146,42,.13);border:1.5px solid rgba(200,146,42,.4);color:var(--gold2);border-radius:50px;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:7px}
+.btn-share:hover{background:rgba(200,146,42,.25);border-color:var(--gold2)}
+.btn-reset{padding:10px 20px;background:transparent;border:1px solid rgba(253,248,236,.15);color:var(--text2);border-radius:50px;font-family:'Cairo',sans-serif;font-size:.88rem;cursor:pointer;transition:.3s}
+.btn-reset:hover{color:var(--cream);border-color:rgba(253,248,236,.38)}
+
+footer{text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid rgba(200,146,42,.1);color:rgba(253,248,236,.35);font-size:.85rem;line-height:2}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="lanterns" id="lanterns"></div>
+
+<div class="wrap">
+<header>
+  <span class="kaaba">🕌</span>
+  <h1>عيد الأضحى المبارك</h1>
+  <p class="tagline">أنشئ كارت معايدة فاخر بصورتك الشخصية</p>
+  <div class="sep"><div class="sep-line" style="--d:right"></div><div class="gem"></div><div class="sep-line"></div></div>
+</header>
+
+<div class="upload-box" id="dropZone" onclick="document.getElementById('fileIn').click()">
+  <span class="upload-icon">🖼️</span>
+  <h2>ارفع صورتك</h2>
+  <p>اسحب وأفلت · أو اضغط للاختيار</p>
+  <p style="margin-top:4px;font-size:.76rem;color:rgba(253,248,236,.3)">PNG · JPG · WEBP</p>
+  <button class="btn-gold" onclick="event.stopPropagation();document.getElementById('fileIn').click()">📂 اختيار صورة</button>
+  <input type="file" id="fileIn" accept="image/*"/>
+</div>
+
+<div id="resultSec">
+
+  <div class="panel" style="margin-top:24px">
+    <div class="panel-title">✦ تخصيص الكارت</div>
+
+    <div class="row">
+      <label>الاسم</label>
+      <input type="text" id="inName" value="عيدكم مبارك" placeholder="اكتب الاسم..."/>
+    </div>
+    <div class="row">
+      <label>الرسالة</label>
+      <input type="text" id="inMsg" value="تقبل الله منا ومنكم صالح الأعمال" placeholder="رسالة المعايدة..."/>
+    </div>
+    <div class="row">
+      <label>شكل الصورة</label>
+      <div class="shapes" id="shapePicker"></div>
+    </div>
+    <div class="row">
+      <label>إطار الكارت</label>
+      <div class="frames" id="framePicker"></div>
+    </div>
+    <div class="row">
+      <label>فلتر الصورة</label>
+      <div class="filters" id="filterPicker"></div>
+    </div>
+    <div class="row">
+      <label>ملصقات</label>
+      <div class="stickers" id="stickerPicker"></div>
+    </div>
+    <div class="row">
+      <label>جودة التحميل</label>
+      <div class="range-wrap">
+        <input type="range" id="qualSlider" min="600" max="1200" step="200" value="800" oninput="updateQualLabel()"/>
+        <span class="range-val" id="qualLabel">800px</span>
+      </div>
+    </div>
+    <div class="row">
+      <label>تأثيرات</label>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <div class="tog-row"><div class="tog on" id="togShimmer" onclick="toggl('togShimmer')"></div><span class="tog-lbl">بريق ذهبي</span></div>
+        <div class="tog-row"><div class="tog on" id="togPattern" onclick="toggl('togPattern')"></div><span class="tog-lbl">زخرفة إسلامية</span></div>
+        <div class="tog-row"><div class="tog" id="togVignette" onclick="toggl('togVignette')"></div><span class="tog-lbl">إطار داكن</span></div>
+        <div class="tog-row"><div class="tog" id="togGlow" onclick="toggl('togGlow')"></div><span class="tog-lbl">هالة ملونة</span></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <button class="btn-gen" onclick="drawCard()">🎨 توليد الكارت</button>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="cardCanvas" width="800" height="800"></canvas>
+    <div class="q-badge" id="qBadge">800 × 800</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-dl" onclick="dlCard('png')">⬇️ تحميل PNG</button>
+    <button class="btn-dl" style="background:linear-gradient(135deg,#5c3a0a,#C8922A)" onclick="dlCard('jpg')">⬇️ تحميل JPG</button>
+    <button class="btn-share" onclick="shareCard()">🔗 مشاركة</button>
+    <button class="btn-reset" onclick="resetAll()">↩ صورة جديدة</button>
+  </div>
+</div>
+
+<footer>
+  <p>🕌 عيد الأضحى المبارك ✦ تقبل الله منا ومنكم</p>
+</footer>
+</div>
+
+<script>
+// ─── BG ───────────────────────────────────
+(function(){
+  const sc=document.getElementById('stars');
+  for(let i=0;i<55;i++){
+    const s=document.createElement('div');s.className='star';
+    const z=Math.random()*3+1;
+    Object.assign(s.style,{width:z+'px',height:z+'px',left:Math.random()*100+'%',top:Math.random()*100+'%','--d':(2+Math.random()*4)+'s','--dl':(-Math.random()*4)+'s'});
+    sc.appendChild(s);
+  }
+  const lc=document.getElementById('lanterns');
+  ['🪔','🕯️','⭐','✨','🌙','🪔','⭐','🌙'].forEach((em,i)=>{
+    const l=document.createElement('div');l.className='lantern';l.textContent=em;
+    Object.assign(l.style,{left:(4+i*13)+'%',top:(8+Math.random()*80)+'%',fontSize:(18+Math.random()*14)+'px','--fd':(6+Math.random()*6)+'s','--fdl':(-Math.random()*5)+'s'});
+    lc.appendChild(l);
+  });
+})();
+
+// ─── QUALITY LABEL ───
+function updateQualLabel(){
+  const v=document.getElementById('qualSlider').value;
+  document.getElementById('qualLabel').textContent=v+'px';
+}
+
+// ─── SHAPES ───────────────────────────────
+const SHAPES=[
+  {id:'circle',icon:'⭕',label:'دائري'},
+  {id:'square',icon:'⬜',label:'مربع'},
+  {id:'hexagon',icon:'⬡',label:'سداسي'},
+  {id:'diamond',icon:'◆',label:'معين'},
+];
+let selShape='circle';
+const shapePicker=document.getElementById('shapePicker');
+SHAPES.forEach(sh=>{
+  const b=document.createElement('button');
+  b.className='shape-btn'+(sh.id==='circle'?' on':'');
+  b.innerHTML=`<span class="shape-icon">${sh.icon}</span><span>${sh.label}</span>`;
+  b.addEventListener('click',()=>{
+    selShape=sh.id;
+    document.querySelectorAll('.shape-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    if(uploadedImg)drawCard();
+  });
+  shapePicker.appendChild(b);
+});
+
+// ─── FRAMES ───────────────────────────────
+const FRAMES=[
+  {id:'classic', colors:['#8B6010','#C8922A','#F2C96E'], label:'ذهبي'},
+  {id:'emerald', colors:['#0A3018','#1E6B40','#2D9E5F'], label:'زمردي'},
+  {id:'royal',   colors:['#1A1040','#3030A0','#6060E0'], label:'ملكي'},
+  {id:'rose',    colors:['#400010','#A02040','#E05070'], label:'وردي'},
+  {id:'midnight',colors:['#050510','#101040','#4040A0'], label:'ليلي'},
+];
+let selFrame='classic';
+const framePicker=document.getElementById('framePicker');
+FRAMES.forEach(f=>{
+  const d=document.createElement('div');
+  d.className='frame-opt'+(f.id==='classic'?' sel':'');
+  d.title=f.label;
+  const mc=document.createElement('canvas');mc.width=64;mc.height=64;
+  const mx=mc.getContext('2d');
+  const g=mx.createLinearGradient(0,0,64,64);
+  f.colors.forEach((c,i)=>g.addColorStop(i/2,c));
+  mx.fillStyle=g;mx.fillRect(0,0,64,64);
+  mx.strokeStyle=f.colors[2];mx.lineWidth=3;mx.strokeRect(3,3,58,58);
+  mx.font='22px serif';mx.textAlign='center';mx.textBaseline='middle';mx.fillText('🕌',32,32);
+  const chk=document.createElement('div');chk.className='chk';chk.textContent='✓';
+  d.appendChild(mc);d.appendChild(chk);
+  d.addEventListener('click',()=>{
+    document.querySelectorAll('.frame-opt').forEach(x=>x.classList.remove('sel'));
+    d.classList.add('sel');selFrame=f.id;
+    if(uploadedImg)drawCard();
+  });
+  framePicker.appendChild(d);
+});
+
+// ─── FILTERS ──────────────────────────────
+const FILTERS=[
+  {id:'none',   label:'بدون'},
+  {id:'warm',   label:'دافئ'},
+  {id:'cool',   label:'بارد'},
+  {id:'vintage',label:'كلاسيك'},
+  {id:'vivid',  label:'زاهي'},
+];
+let selFilter='none';
+const filterPicker=document.getElementById('filterPicker');
+FILTERS.forEach(f=>{
+  const b=document.createElement('button');
+  b.className='filter-btn'+(f.id==='none'?' on':'');
+  b.textContent=f.label;
+  b.addEventListener('click',()=>{
+    selFilter=f.id;
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    if(uploadedImg)drawCard();
+  });
+  filterPicker.appendChild(b);
+});
+
+// ─── STICKERS ─────────────────────────────
+const STICKERS_DEF=[
+  {em:'🕌',l:'مسجد'},{em:'🐑',l:'خروف'},{em:'🌙',l:'هلال'},
+  {em:'⭐',l:'نجمة'},{em:'🌹',l:'وردة'},{em:'🕋',l:'كعبة'},
+  {em:'🪷',l:'زهرة'},{em:'✨',l:'بريق'},{em:'🌿',l:'ورق'},
+];
+let activeStickers=new Set(['🕌','🌙']);
+const stickerPicker=document.getElementById('stickerPicker');
+STICKERS_DEF.forEach(s=>{
+  const b=document.createElement('button');
+  b.className='stk-btn'+(activeStickers.has(s.em)?' on':'');
+  b.textContent=s.em;b.title=s.l;
+  b.addEventListener('click',()=>{
+    activeStickers.has(s.em)?activeStickers.delete(s.em):activeStickers.add(s.em);
+    b.classList.toggle('on');
+    if(uploadedImg)drawCard();
+  });
+  stickerPicker.appendChild(b);
+});
+
+// ─── TOGGLES ──────────────────────────────
+function toggl(id){document.getElementById(id).classList.toggle('on');if(uploadedImg)drawCard();}
+const tog=id=>document.getElementById(id).classList.contains('on');
+
+// ─── DRAG & DROP ──────────────────────────
+let uploadedImg=null;
+const dz=document.getElementById('dropZone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))loadFile(f)});
+document.getElementById('fileIn').addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0])});
+function loadFile(f){
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      uploadedImg=img;
+      document.getElementById('resultSec').style.display='block';
+      dz.style.display='none';
+      drawCard();
+      document.getElementById('resultSec').scrollIntoView({behavior:'smooth'});
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(f);
+}
+['inName','inMsg'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(uploadedImg)drawCard()}));
+
+// ─── UTILS ────────────────────────────────
+function h2r(h){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return`${r},${g},${b}`}
+
+const THEMES={
+  classic:{bg:['#080600','#1C1000','#2A1800','#3A2500'],r1:'#C8922A',r2:'#F2C96E',r3:'#7A5010',ac:'#F2C96E',glow:'#C8922A',label:'عيد الأضحى المبارك'},
+  emerald:{bg:['#000A04','#001808','#00260C','#003810'],r1:'#1E6B40',r2:'#2D9E5F',r3:'#0A3018',ac:'#40D080',glow:'#2D9E5F',label:'عيد الأضحى المبارك'},
+  royal:  {bg:['#02020F','#060620','#0A0A38','#101058'],r1:'#3A3A8A',r2:'#6060CC',r3:'#1A1A5A',ac:'#8080FF',glow:'#6060CC',label:'عيد الأضحى المبارك'},
+  rose:   {bg:['#0F0004','#2A0008','#400010','#580018'],r1:'#A02040',r2:'#E05070',r3:'#400010',ac:'#FF8090',glow:'#E05070',label:'عيد الأضحى المبارك'},
+  midnight:{bg:['#000004','#000008','#000020','#000040'],r1:'#2020A0',r2:'#4040D0',r3:'#101060',ac:'#C8922A',glow:'#F2C96E',label:'عيد الأضحى المبارك'},
+};
+
+// ─── ISLAMIC PATTERN ──────────────────────
+function drawPattern(ctx,W,H,color,alpha){
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=0.7;
+  const step=56;
+  for(let x=-step;x<W+step;x+=step)for(let y=-step;y<H+step;y+=step){
+    ctx.beginPath();
+    for(let i=0;i<8;i++){const a=(i/8)*Math.PI*2-Math.PI/8,r=i%2===0?20:9;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}
+    ctx.closePath();ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ─── CORNER ORNAMENT ──────────────────────
+function drawCorner(ctx,x,y,rot,c1,c2){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot*Math.PI/180);
+  const g=ctx.createLinearGradient(0,0,110,110);g.addColorStop(0,c1);g.addColorStop(1,c2);
+  ctx.strokeStyle=g;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(94,0);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,14);ctx.lineTo(0,94);ctx.stroke();
+  ctx.globalAlpha=.45;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(22,8);ctx.lineTo(84,8);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(8,22);ctx.lineTo(8,84);ctx.stroke();
+  ctx.globalAlpha=1;
+  ctx.beginPath();ctx.moveTo(36,0);ctx.lineTo(46,10);ctx.lineTo(36,20);ctx.lineTo(26,10);ctx.closePath();
+  ctx.fillStyle=c2;ctx.fill();
+  ctx.beginPath();ctx.arc(10,10,3.5,0,Math.PI*2);ctx.fillStyle=c1;ctx.fill();
+  ctx.restore();
+}
+
+// ─── SHIMMER ──────────────────────────────
+function drawShimmer(ctx,W,H,color){
+  const pts=[[80,80],[220,150],[W/2,35],[W-150,90],[W-70,70],[50,350],[120,600],[280,H-80],[W/2,H-40],[W-100,H-120],[W-40,350],[700,200],[400,700],[600,500]];
+  pts.forEach(([px,py])=>{
+    ctx.save();ctx.globalAlpha=.3+Math.random()*.35;
+    ctx.font=(10+Math.floor(Math.random()*16))+'px serif';
+    ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(['✦','✧','◆','◇','⬟'][Math.floor(Math.random()*5)],px,py);
+    ctx.restore();
+  });
+}
+
+// ─── CLIP PATH FOR SHAPE ──────────────────
+function clipShape(ctx,cx,cy,R,shape){
+  ctx.beginPath();
+  if(shape==='circle'){ctx.arc(cx,cy,R,0,Math.PI*2);}
+  else if(shape==='square'){const s=R*1.35;ctx.roundRect(cx-s/2,cy-s/2,s,s,s*.12);}
+  else if(shape==='hexagon'){for(let i=0;i<6;i++){const a=i/6*Math.PI*2-Math.PI/6;ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);}ctx.closePath();}
+  else if(shape==='diamond'){ctx.moveTo(cx,cy-R);ctx.lineTo(cx+R*.8,cy);ctx.lineTo(cx,cy+R);ctx.lineTo(cx-R*.8,cy);ctx.closePath();}
+  ctx.clip();
+}
+
+function strokeShape(ctx,cx,cy,R,shape,style,lw){
+  ctx.beginPath();
+  if(shape==='circle'){ctx.arc(cx,cy,R,0,Math.PI*2);}
+  else if(shape==='square'){const s=R*1.35;ctx.roundRect(cx-s/2,cy-s/2,s,s,s*.12);}
+  else if(shape==='hexagon'){for(let i=0;i<6;i++){const a=i/6*Math.PI*2-Math.PI/6;ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);}ctx.closePath();}
+  else if(shape==='diamond'){ctx.moveTo(cx,cy-R);ctx.lineTo(cx+R*.8,cy);ctx.lineTo(cx,cy+R);ctx.lineTo(cx-R*.8,cy);ctx.closePath();}
+  ctx.strokeStyle=style;ctx.lineWidth=lw;ctx.stroke();
+}
+
+// ─── APPLY PHOTO FILTER ───────────────────
+function applyFilter(ctx,x,y,w,h,filter){
+  if(filter==='none')return;
+  const id=ctx.getImageData(x,y,w,h);
+  const d=id.data;
+  for(let i=0;i<d.length;i+=4){
+    let r=d[i],g=d[i+1],b=d[i+2];
+    if(filter==='warm'){r=Math.min(255,r+25);g=Math.min(255,g+8);b=Math.max(0,b-18);}
+    else if(filter==='cool'){r=Math.max(0,r-15);g=Math.min(255,g+8);b=Math.min(255,b+30);}
+    else if(filter==='vintage'){r=Math.min(255,r*.78+48);g=Math.min(255,g*.72+32);b=Math.min(255,b*.55+20);}
+    else if(filter==='vivid'){r=Math.min(255,r*1.2);g=Math.min(255,g*1.1);b=Math.min(255,b*1.15);}
+    d[i]=r;d[i+1]=g;d[i+2]=b;
+  }
+  ctx.putImageData(id,x,y);
+}
+
+// ─── WRAP TEXT ────────────────────────────
+function wrapText(ctx,text,x,y,maxW,lineH){
+  if(!text)return;
+  const words=text.split(' '),lines=[];let line='';
+  words.forEach(w=>{const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});
+  if(line)lines.push(line);
+  const top=y-(lines.length-1)*lineH/2;
+  lines.forEach((l,i)=>ctx.fillText(l,x,top+i*lineH));
+}
+
+// ─── MAIN DRAW ────────────────────────────
+function drawCard(){
+  const qualSize=parseInt(document.getElementById('qualSlider').value)||800;
+  const canvas=document.getElementById('cardCanvas');
+  canvas.width=qualSize;canvas.height=qualSize;
+  document.getElementById('qBadge').textContent=qualSize+' × '+qualSize;
+
+  const ctx=canvas.getContext('2d');
+  const W=qualSize,H=qualSize;
+  const T=THEMES[selFrame];
+  const name=document.getElementById('inName').value||'';
+  const msg=document.getElementById('inMsg').value||'';
+  const doShimmer=tog('togShimmer'),doPattern=tog('togPattern');
+  const doVignette=tog('togVignette'),doGlow=tog('togGlow');
+
+  // scale factor for sizes
+  const S=W/800;
+
+  // ── BG ──
+  const bgG=ctx.createRadialGradient(W*.4,H*.35,W*.06,W/2,H/2,W*.88);
+  T.bg.forEach((c,i)=>bgG.addColorStop(i/3,c));
+  ctx.fillStyle=bgG;ctx.fillRect(0,0,W,H);
+
+  // ── Pattern ──
+  if(doPattern)drawPattern(ctx,W,H,T.r2,.052);
+
+  // ── Shimmer ──
+  if(doShimmer)drawShimmer(ctx,W,H,T.ac);
+
+  // ── Border lines ──
+  ctx.strokeStyle=`rgba(${h2r(T.r2)},.22)`;ctx.lineWidth=S*1.5;ctx.strokeRect(S*18,S*18,W-S*36,H-S*36);
+  ctx.strokeStyle=`rgba(${h2r(T.r1)},.12)`;ctx.lineWidth=S;ctx.strokeRect(S*26,S*26,W-S*52,H-S*52);
+
+  // ── Corners ──
+  const sc=S*1.18;
+  ctx.save();ctx.scale(sc,sc);drawCorner(ctx,0,0,0,T.r1,T.r2);ctx.restore();
+  ctx.save();ctx.translate(W,0);ctx.scale(sc,sc);drawCorner(ctx,0,0,90,T.r1,T.r2);ctx.restore();
+  ctx.save();ctx.translate(W,H);ctx.scale(sc,sc);drawCorner(ctx,0,0,180,T.r1,T.r2);ctx.restore();
+  ctx.save();ctx.translate(0,H);ctx.scale(sc,sc);drawCorner(ctx,0,0,270,T.r1,T.r2);ctx.restore();
+
+  // ── 1. TITLE AREA (Above the photo) ──
+  const titleY = S * 110;
+  const cx=W/2;
+
+  // separator 1
+  const lw=W*.35;
+  const spG=ctx.createLinearGradient(cx-lw/2,0,cx+lw/2,0);
+  spG.addColorStop(0,'transparent');spG.addColorStop(.5,T.r2);spG.addColorStop(1,'transparent');
+  ctx.beginPath();ctx.moveTo(cx-lw/2, titleY - S*25);ctx.lineTo(cx+lw/2, titleY - S*25);
+  ctx.strokeStyle=spG;ctx.lineWidth=S*1.3;ctx.stroke();
+
+  // label: "عيد الأضحى المبارك"
+  ctx.font=`bold ${S*50}px "Amiri", serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  const labG=ctx.createLinearGradient(cx-W*.2,0,cx+W*.2,0);
+  labG.addColorStop(0,T.r3);labG.addColorStop(.3,T.r2);labG.addColorStop(.65,T.ac);labG.addColorStop(1,T.r2);
+  ctx.fillStyle=labG;ctx.shadowColor=T.glow;ctx.shadowBlur=S*22;
+  ctx.fillText(T.label, cx, titleY);ctx.shadowBlur=0;
+
+  // diamonds next to title
+  ctx.font=(S*16)+'px serif';ctx.fillStyle=T.r2;
+  ctx.fillText('◆',cx-W*.24, titleY);ctx.fillText('◆',cx+W*.24, titleY);
+
+  // separator 2
+  ctx.beginPath();ctx.moveTo(cx-lw/2, titleY + S*25);ctx.lineTo(cx+lw/2, titleY + S*25);
+  ctx.strokeStyle=spG;ctx.lineWidth=S;ctx.stroke();
+
+
+  // ── 2. PHOTO AREA (Shifted down for layout harmony) ──
+  const cy=H*.48, R=W*.25;
+
+  // Radial rings centered around the photo
+  [.56,.48,.40].forEach((f,i)=>{
+    ctx.beginPath();ctx.arc(cx,cy,W*f,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(${h2r(T.r1)},${.05-i*.015})`;ctx.lineWidth=S;ctx.stroke();
+  });
+
+  // colored halo glow
+  if(doGlow){
+    const halo=ctx.createRadialGradient(cx,cy,R*.5,cx,cy,R+S*80);
+    halo.addColorStop(0,`rgba(${h2r(T.ac)},.28)`);
+    halo.addColorStop(1,'transparent');
+    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R+S*80,0,Math.PI*2);fill();
+  }
+
+  // dashed outer ring
+  ctx.save();ctx.setLineDash([S*7,S*5]);
+  strokeShape(ctx,cx,cy,R+S*34,selShape,`rgba(${h2r(T.r2)},.28)`,S*1.4);
+  ctx.setLineDash([]);ctx.restore();
+
+  // gradient ring
+  const rG=ctx.createLinearGradient(cx-R,cy-R,cx+R,cy+R);
+  rG.addColorStop(0,T.r3);rG.addColorStop(.3,T.r2);rG.addColorStop(.7,T.ac);rG.addColorStop(1,T.r1);
+  strokeShape(ctx,cx,cy,R+S*20,selShape,rG,S*5);
+  strokeShape(ctx,cx,cy,R+S*10,selShape,`rgba(${h2r(T.ac)},.18)`,S*2);
+
+  // photo render
+  if(uploadedImg){
+    ctx.save();
+    clipShape(ctx,cx,cy,R,selShape);
+    const iw=uploadedImg.width,ih=uploadedImg.height;
+    const side=Math.min(iw,ih);
+    const sx=(iw-side)/2,sy=(ih-side)/2;
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    ctx.drawImage(uploadedImg,sx,sy,side,side,cx-R,cy-R,R*2,R*2);
+
+    // apply filter inside clip
+    if(selFilter!=='none')applyFilter(ctx,Math.round(cx-R),Math.round(cy-R),Math.round(R*2),Math.round(R*2),selFilter);
+
+    // subtle inner vignette on photo
+    const iv=ctx.createRadialGradient(cx,cy,R*.6,cx,cy,R);
+    iv.addColorStop(0,'transparent');iv.addColorStop(1,'rgba(0,0,0,.28)');
+    ctx.fillStyle=iv;ctx.beginPath();clipShape(ctx,cx,cy,R,selShape);ctx.fill();
+    ctx.restore();
+  }
+
+  // orbit dots around shape
+  for(let i=0;i<20;i++){
+    const ang=(i/20)*Math.PI*2;
+    const dr=R+S*28;
+    const px=cx+Math.cos(ang)*dr,py=cy+Math.sin(ang)*dr;
+    const sz=i%5===0?S*4:i%2===0?S*2.5:S*1.8;
+    ctx.beginPath();ctx.arc(px,py,sz,0,Math.PI*2);
+    ctx.fillStyle=i%5===0?T.r2:`rgba(${h2r(T.r1)},.45)`;ctx.fill();
+  }
+
+  // ── Vignette ──
+  if(doVignette){
+    const vG=ctx.createRadialGradient(W/2,H/2,W*.18,W/2,H/2,W*.78);
+    vG.addColorStop(0,'transparent');vG.addColorStop(1,'rgba(0,0,0,.52)');
+    ctx.fillStyle=vG;ctx.fillRect(0,0,W,H);
+  }
+
+  // ── Stickers ──
+  const stArr=[...activeStickers];
+  stArr.forEach((em,i)=>{
+    const ang=(i/Math.max(stArr.length,1))*Math.PI*2-Math.PI/3;
+    const sr=R+S*60;
+    ctx.save();ctx.globalAlpha=.82;
+    ctx.font=(S*36)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(em,cx+Math.cos(ang)*sr,cy+Math.sin(ang)*sr);
+    ctx.restore();
+  });
+
+  // ── 3. USER TEXT AREA ──
+  const baseY=cy+R+S*40;
+
+  // name
+  ctx.font=`bold ${S*42}px "Cairo", sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#FDF8EC';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=S*10;
+  ctx.fillText(name,cx,baseY+S*20);ctx.shadowBlur=0;
+
+  // message
+  if(msg){
+    ctx.font=`${S*26}px "Cairo", sans-serif`;
+    ctx.fillStyle=`rgba(${h2r('#FDF8EC')},.75)`;ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=S*6;
+    wrapText(ctx,msg,cx,baseY+S*75,W*.75,S*38);ctx.shadowBlur=0;
+  }
+
+  // hijri year (Updated to 1447 AH)
+  ctx.font=`${S*18}px "Amiri", serif`;
+  ctx.fillStyle=`rgba(${h2r(T.ac)},.5)`;
+  ctx.fillText('١٤٤٧ هـ  ✦  تقبل الله منا ومنكم',cx,baseY+S*145);
+
+  // bottom ornament (Shifted up to be clean and elegantly integrated inside the frame bounds)
+  ctx.font=(S*24)+'px serif';ctx.fillStyle=`rgba(${h2r(T.r2)},.45)`;
+  ctx.fillText('❖  ✦  ❖',cx,H-S*50);
+  ctx.font=(S*15)+'px "Cairo", sans-serif';ctx.fillStyle=`rgba(${h2r(T.r2)},.22)`;
+  ctx.fillText('بطاقة معايدة · عيد الأضحى المبارك',cx,H-S*28);
+}
+
+// ─── DOWNLOAD ─────────────────────────────
+function dlCard(fmt){
+  const canvas=document.getElementById('cardCanvas');
+  const a=document.createElement('a');
+  a.download='eid-adha-card.'+(fmt==='png'?'png':'jpg');
+  a.href=canvas.toDataURL(fmt==='png'?'image/png':'image/jpeg',.95);
+  a.click();
+}
+
+// ─── SHARE ────────────────────────────────
+async function shareCard(){
+  const canvas=document.getElementById('cardCanvas');
+  canvas.toBlob(async blob=>{
+    if(navigator.share&&navigator.canShare){
+      const file=new File([blob],'eid-card.png',{type:'image/png'});
+      if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'عيد الأضحى المبارك',text:'تقبل الله منا ومنكم صالح الأعمال'});return;}catch(e){}}
+    }
+    try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('✅ تم نسخ الكارت للحافظة!');}catch(e){dlCard('png');}
+  },'image/png');
+}
+
+// ─── RESET ────────────────────────────────
+function resetAll(){
+  uploadedImg=null;
+  document.getElementById('fileIn').value='';
+  document.getElementById('resultSec').style.display='none';
+  document.getElementById('dropZone').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
